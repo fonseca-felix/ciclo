@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>TrigonIX Pro - Tabelas Didáticas + Ciclo Interativo + Atividades</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #f0f4fa 0%, #e2eaf5 100%);
+            color: #1e293b;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 28px;
+            background: rgba(255,255,255,0.96);
+            backdrop-filter: blur(8px);
+            padding: 16px 32px;
+            border-radius: 56px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+            border: 1px solid rgba(59,130,246,0.2);
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo-icon {
+            font-size: 2.3rem;
+            color: #3b82f6;
+        }
+
+        .logo-text h1 {
+            font-size: 1.7rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #1e40af, #3b82f6, #06b6d4);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .lock-status {
+            background: #f1f5f9;
+            padding: 8px 22px;
+            border-radius: 50px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 28px;
+        }
+
+        .left-col {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        /* Seção didática com tabelas */
+        .didatic-section {
+            background: white;
+            border-radius: 36px;
+            padding: 24px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.05);
+            border: 1px solid #eef2ff;
+        }
+
+        .section-title {
+            font-weight: 800;
+            font-size: 1.3rem;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #1e40af;
+        }
+
+        .tabelas-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            margin: 20px 0;
+            justify-content: space-between;
+        }
+
+        .tabela-card {
+            flex: 1;
+            min-width: 220px;
+            background: #f8fafc;
+            border-radius: 24px;
+            padding: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            border: 1px solid #e2e8f0;
+        }
+
+        .tabela-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 16px;
+            font-size: 1.1rem;
+            color: #1e40af;
+        }
+
+        .tabela-card table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+
+        .tabela-card th, .tabela-card td {
+            border: 1px solid #cbd5e1;
+            padding: 8px 6px;
+            text-align: center;
+        }
+
+        .tabela-card th {
+            background: #eef2ff;
+            font-weight: 700;
+        }
+
+        .formula-box {
+            background: #eef2ff;
+            border-radius: 20px;
+            padding: 16px;
+            margin-top: 16px;
+            text-align: center;
+        }
+
+        .formula-box p {
+            font-family: monospace;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        /* Ciclo clicável */
+        .cycle-clickable {
+            text-align: center;
+            cursor: pointer;
+            margin: 16px 0;
+        }
+
+        .cycle-clickable svg {
+            max-width: 100%;
+            height: auto;
+            background: #fffaf0;
+            border-radius: 28px;
+            transition: 0.2s;
+        }
+
+        .exemplo-box {
+            background: #eef2ff;
+            border-radius: 20px;
+            padding: 12px;
+            margin-top: 12px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        /* Tabela interativa para preencher */
+        .table-interativa {
+            background: #f8fafc;
+            border-radius: 28px;
+            padding: 20px;
+            margin-top: 16px;
+            overflow-x: auto;
+        }
+
+        .table-interativa table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+        }
+
+        .table-interativa th, .table-interativa td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 8px;
+        }
+
+        .table-interativa th {
+            background: #eef2ff;
+            font-weight: 700;
+        }
+
+        .table-interativa input {
+            width: 80px;
+            padding: 6px;
+            border-radius: 20px;
+            border: 1px solid #cbd5e1;
+            text-align: center;
+        }
+
+        .check-tabela-btn {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 40px;
+            margin-top: 16px;
+            cursor: pointer;
+        }
+
+        /* Atividades Guiadas */
+        .guided-wrapper {
+            background: white;
+            border-radius: 36px;
+            overflow: hidden;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.05);
+            border: 1px solid #eef2ff;
+        }
+
+        .guided-header {
+            background: linear-gradient(135deg, #f8fafc, #ffffff);
+            padding: 20px 28px;
+            border-bottom: 2px solid #eef2f8;
+        }
+
+        .activities-stack {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+
+        .activity-card {
+            background: #ffffff;
+            border-radius: 28px;
+            border: 1px solid #e9edf2;
+        }
+
+        .step-item {
+            background: #f9fafb;
+            border-radius: 20px;
+            padding: 16px;
+            margin-bottom: 14px;
+            border-left: 4px solid #3b82f6;
+        }
+
+        .step-btn {
+            background: #3b82f6;
+            border: none;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .completed-badge {
+            background: #22c55e20;
+            color: #15803d;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+        }
+
+        .challenge-panel {
+            background: white;
+            border-radius: 36px;
+            padding: 24px;
+            max-height: 85vh;
+            overflow-y: auto;
+            border: 2px solid #eef2ff;
+        }
+
+        .unlock-message {
+            text-align: center;
+            padding: 40px 20px;
+            background: #fef9c3;
+            border-radius: 28px;
+            color: #854d0e;
+        }
+
+        .answer-input {
+            border: 1px solid #cbd5e1;
+            border-radius: 40px;
+            padding: 8px 16px;
+            width: 160px;
+        }
+
+        .feedback {
+            font-size: 0.8rem;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 1000px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+            .tabelas-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="logo-area">
+            <i class="fas fa-circle-notch logo-icon"></i>
+            <div class="logo-text">
+                <h1>TrigonIX Pro</h1>
+                <p>Tabelas • Ciclo Interativo • Seno, Cosseno, Tangente e Inversas</p>
+            </div>
+        </div>
+        <div class="lock-status" id="lockStatusBadge">
+            <i class="fas fa-lock"></i> <span id="lockText">20 desafios bloqueados</span>
+        </div>
+    </div>
+
+    <div class="main-grid">
+        <div class="left-col">
+            <!-- SEÇÃO DIDÁTICA COM TABELAS ESCRITAS -->
+            <div class="didatic-section">
+                <div class="section-title"><i class="fas fa-table-list"></i> Tabelas: Seno, Cosseno, Tangente e suas Inversas</div>
+                
+                <div class="tabelas-container">
+                    <!-- Tabela 1: Seno e Cosseno -->
+                    <div class="tabela-card">
+                        <h3><i class="fas fa-chart-line"></i> Seno e Cosseno</h3>
+                        <table>
+                            <tr><th>Ângulo</th><th>sen θ</th><th>cos θ</th></tr>
+                            <tr><td>0° (0)</td><td>0</td><td>1</td></tr>
+                            <tr><td>30° (π/6)</td><td>1/2</td><td>√3/2</td></tr>
+                            <tr><td>45° (π/4)</td><td>√2/2</td><td>√2/2</td></tr>
+                            <tr><td>60° (π/3)</td><td>√3/2</td><td>1/2</td></tr>
+                            <tr><td>90° (π/2)</td><td>1</td><td>0</td></tr>
+                            <tr><td>180° (π)</td><td>0</td><td>-1</td></tr>
+                            <tr><td>270° (3π/2)</td><td>-1</td><td>0</td></tr>
+                            <tr><td>360° (2π)</td><td>0</td><td>1</td></tr>
+                        </table>
+                    </div>
+
+                    <!-- Tabela 2: Tangente e Cotangente -->
+                    <div class="tabela-card">
+                        <h3><i class="fas fa-chart-simple"></i> Tangente e Cotangente</h3>
+                        <table>
+                            <tr><th>Ângulo</th><th>tg θ</th><th>cotg θ</th></tr>
+                            <tr><td>0°</td><td>0</td><td>∞</td></tr>
+                            <tr><td>30°</td><td>√3/3</td><td>√3</td></tr>
+                            <tr><td>45°</td><td>1</td><td>1</td></tr>
+                            <tr><td>60°</td><td>√3</td><td>√3/3</td></tr>
+                            <tr><td>90°</td><td>∞</td><td>0</td></tr>
+                            <tr><td>120°</td><td>-√3</td><td>-√3/3</td></tr>
+                            <tr><td>135°</td><td>-1</td><td>-1</td></tr>
+                            <tr><td>150°</td><td>-√3/3</td><td>-√3</td></tr>
+                        </table>
+                    </div>
+
+                    <!-- Tabela 3: Secante e Cossecante (inversas) -->
+                    <div class="tabela-card">
+                        <h3><i class="fas fa-divide"></i> Secante e Cossecante</h3>
+                        <table>
+                            <tr><th>Ângulo</th><th>sec θ = 1/cos</th><th>csc θ = 1/sen</th></tr>
+                            <tr><td>0°</td><td>1</td><td>∞</td></tr>
+                            <tr><td>30°</td><td>2√3/3</td><td>2</td></tr>
+                            <tr><td>45°</td><td>√2</td><td>√2</td></tr>
+                            <tr><td>60°</td><td>2</td><td>2√3/3</td></tr>
+                            <tr><td>90°</td><td>∞</td><td>1</td></tr>
+                            <tr><td>120°</td><td>-2</td><td>2√3/3</td></tr>
+                            <tr><td>180°</td><td>-1</td><td>∞</td></tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="formula-box">
+                    <p><i class="fas fa-square-root-alt"></i> <strong>Relações Fundamentais:</strong> sen²θ + cos²θ = 1 &nbsp;&nbsp;|&nbsp;&nbsp; tgθ = senθ/cosθ &nbsp;&nbsp;|&nbsp;&nbsp; cotgθ = cosθ/senθ</p>
+                    <p><i class="fas fa-infinity"></i> <strong>Inversas:</strong> secθ = 1/cosθ &nbsp;&nbsp;|&nbsp;&nbsp; cscθ = 1/senθ &nbsp;&nbsp;|&nbsp;&nbsp; cotgθ = 1/tgθ</p>
+                </div>
+
+                <!-- CICLO CLICÁVEL -->
+                <div class="section-title" style="margin-top: 16px;"><i class="fas fa-mouse-pointer"></i> Clique no ciclo para ver exemplo</div>
+                <div class="cycle-clickable" id="clickableCycle">
+                    <svg width="450" height="450" viewBox="0 0 500 500" style="background: #fffef7; border-radius: 50%; box-shadow: 0 4px 20px rgba(0,0,0,0.1); cursor: pointer;">
+                        <circle cx="250" cy="250" r="200" stroke="#2563eb" stroke-width="2.5" fill="none" />
+                        <line x1="50" y1="250" x2="450" y2="250" stroke="#94a3b8" stroke-width="1.5" />
+                        <line x1="250" y1="50" x2="250" y2="450" stroke="#94a3b8" stroke-width="1.5" />
+                        <circle cx="450" cy="250" r="6" fill="#ef4444" data-angle-name="0° (0 rad)" data-sen="0" data-cos="1" data-tg="0" />
+                        <circle cx="250 + 200*0.866" cy="250 - 200*0.5" r="6" fill="#3b82f6" data-angle-name="30° (π/6)" data-sen="1/2" data-cos="√3/2" data-tg="√3/3" />
+                        <circle cx="250 + 200*0.707" cy="250 - 200*0.707" r="6" fill="#3b82f6" data-angle-name="45° (π/4)" data-sen="√2/2" data-cos="√2/2" data-tg="1" />
+                        <circle cx="250 + 200*0.5" cy="250 - 200*0.866" r="6" fill="#3b82f6" data-angle-name="60° (π/3)" data-sen="√3/2" data-cos="1/2" data-tg="√3" />
+                        <circle cx="250" cy="50" r="6" fill="#ef4444" data-angle-name="90° (π/2)" data-sen="1" data-cos="0" data-tg="∞" />
+                        <circle cx="250 - 200*0.5" cy="50" r="6" fill="#3b82f6" data-angle-name="120° (2π/3)" data-sen="√3/2" data-cos="-1/2" data-tg="-√3" />
+                        <circle cx="250 - 200*0.707" cy="250 - 200*0.707" r="6" fill="#3b82f6" data-angle-name="135° (3π/4)" data-sen="√2/2" data-cos="-√2/2" data-tg="-1" />
+                        <circle cx="250 - 200*0.866" cy="250 - 200*0.5" r="6" fill="#3b82f6" data-angle-name="150° (5π/6)" data-sen="1/2" data-cos="-√3/2" data-tg="-√3/3" />
+                        <circle cx="50" cy="250" r="6" fill="#ef4444" data-angle-name="180° (π)" data-sen="0" data-cos="-1" data-tg="0" />
+                        <circle cx="250 - 200*0.866" cy="250 + 200*0.5" r="6" fill="#3b82f6" data-angle-name="210° (7π/6)" data-sen="-1/2" data-cos="-√3/2" data-tg="√3/3" />
+                        <circle cx="250 - 200*0.707" cy="250 + 200*0.707" r="6" fill="#3b82f6" data-angle-name="225° (5π/4)" data-sen="-√2/2" data-cos="-√2/2" data-tg="1" />
+                        <circle cx="250 - 200*0.5" cy="250 + 200*0.866" r="6" fill="#3b82f6" data-angle-name="240° (4π/3)" data-sen="-√3/2" data-cos="-1/2" data-tg="√3" />
+                        <circle cx="250" cy="450" r="6" fill="#ef4444" data-angle-name="270° (3π/2)" data-sen="-1" data-cos="0" data-tg="∞" />
+                        <circle cx="250 + 200*0.5" cy="250 + 200*0.866" r="6" fill="#3b82f6" data-angle-name="300° (5π/3)" data-sen="-√3/2" data-cos="1/2" data-tg="-√3" />
+                        <circle cx="250 + 200*0.707" cy="250 + 200*0.707" r="6" fill="#3b82f6" data-angle-name="315° (7π/4)" data-sen="-√2/2" data-cos="√2/2" data-tg="-1" />
+                        <circle cx="250 + 200*0.866" cy="250 + 200*0.5" r="6" fill="#3b82f6" data-angle-name="330° (11π/6)" data-sen="-1/2" data-cos="√3/2" data-tg="-√3/3" />
+                        <text x="380" y="130" font-size="11" fill="#ef4444" font-weight="bold">sen θ = Y</text>
+                        <text x="380" y="150" font-size="11" fill="#22c55e" font-weight="bold">cos θ = X</text>
+                    </svg>
+                </div>
+                <div class="exemplo-box" id="exemploDisplay">
+                    <i class="fas fa-hand-pointer"></i> Clique em qualquer ponto colorido no ciclo para ver seno, cosseno e tangente!
+                </div>
+
+                <!-- TABELA INTERATIVA PARA O ALUNO PREENCHER -->
+                <div class="table-interativa">
+                    <strong><i class="fas fa-edit"></i> Agora é sua vez! Complete a tabela dos ângulos notáveis:</strong>
+                    <table style="margin-top: 12px;">
+                        <thead>
+                            <tr><th>Ângulo</th><th>sen θ</th><th>cos θ</th><th>tg θ</th><th>sec θ</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>30° (π/6)</td><td><input type="text" id="tab_sen_30" placeholder="1/2"></td><td><input type="text" id="tab_cos_30" placeholder="√3/2"></td><td><input type="text" id="tab_tg_30" placeholder="√3/3"></td><td><input type="text" id="tab_sec_30" placeholder="2√3/3"></td></tr>
+                            <tr><td>45° (π/4)</td><td><input type="text" id="tab_sen_45" placeholder="√2/2"></td><td><input type="text" id="tab_cos_45" placeholder="√2/2"></td><td><input type="text" id="tab_tg_45" placeholder="1"></td><td><input type="text" id="tab_sec_45" placeholder="√2"></td></tr>
+                            <tr><td>60° (π/3)</td><td><input type="text" id="tab_sen_60" placeholder="√3/2"></td><td><input type="text" id="tab_cos_60" placeholder="1/2"></td><td><input type="text" id="tab_tg_60" placeholder="√3"></td><td><input type="text" id="tab_sec_60" placeholder="2"></td></tr>
+                        </tbody>
+                    </table>
+                    <button class="check-tabela-btn" id="checkTabelaBtn"><i class="fas fa-check-double"></i> Verificar tabela</button>
+                    <div id="tabelaFeedback" style="margin-top: 12px; font-size:0.85rem;"></div>
+                </div>
+            </div>
+
+            <!-- 3 ATIVIDADES GUIADAS OBRIGATÓRIAS -->
+            <div class="guided-wrapper">
+                <div class="guided-header">
+                    <h2><i class="fas fa-graduation-cap"></i> 3 Atividades Guiadas (obrigatórias)</h2>
+                    <p>Complete todas para liberar os 20 desafios</p>
+                </div>
+                <div class="activities-stack" id="activitiesContainer"></div>
+            </div>
+        </div>
+
+        <!-- PAINEL DIREITO: 20 EXERCÍCIOS -->
+        <div class="challenge-panel" id="challengePanel">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                <h3><i class="fas fa-tasks"></i> 20 Exercícios Extras</h3>
+                <span class="badge" style="background:#eef2ff; padding:4px 12px; border-radius:30px;">🏆 desafio final</span>
+            </div>
+            <div id="freeExercisesContainer"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ========== CICLO CLICÁVEL ==========
+    const circles = document.querySelectorAll('#clickableCycle circle');
+    const exemploDisplay = document.getElementById('exemploDisplay');
+    
+    circles.forEach(circle => {
+        circle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const angleName = circle.getAttribute('data-angle-name');
+            const sen = circle.getAttribute('data-sen');
+            const cos = circle.getAttribute('data-cos');
+            const tg = circle.getAttribute('data-tg');
+            exemploDisplay.innerHTML = `<i class="fas fa-chart-line"></i> <strong>${angleName}</strong><br> sen = ${sen} &nbsp; | &nbsp; cos = ${cos} &nbsp; | &nbsp; tg = ${tg}`;
+        });
+    });
+
+    // Verificar tabela interativa
+    document.getElementById('checkTabelaBtn').addEventListener('click', () => {
+        const respostas = [
+            { sen: document.getElementById('tab_sen_30').value.trim(), cos: document.getElementById('tab_cos_30').value.trim(), tg: document.getElementById('tab_tg_30').value.trim(), sec: document.getElementById('tab_sec_30').value.trim(), angle: "30°" },
+            { sen: document.getElementById('tab_sen_45').value.trim(), cos: document.getElementById('tab_cos_45').value.trim(), tg: document.getElementById('tab_tg_45').value.trim(), sec: document.getElementById('tab_sec_45').value.trim(), angle: "45°" },
+            { sen: document.getElementById('tab_sen_60').value.trim(), cos: document.getElementById('tab_cos_60').value.trim(), tg: document.getElementById('tab_tg_60').value.trim(), sec: document.getElementById('tab_sec_60').value.trim(), angle: "60°" }
+        ];
+        
+        const check30 = (respostas[0].sen === "1/2" || respostas[0].sen === "0.5") && 
+                        (respostas[0].cos === "√3/2" || respostas[0].cos === "0.866") && 
+                        (respostas[0].tg === "√3/3" || respostas[0].tg === "0.577") &&
+                        (respostas[0].sec === "2√3/3" || respostas[0].sec === "1.155");
+        
+        const check45 = (respostas[1].sen === "√2/2" || respostas[1].sen === "0.707") && 
+                        (respostas[1].cos === "√2/2" || respostas[1].cos === "0.707") && 
+                        (respostas[1].tg === "1") &&
+                        (respostas[1].sec === "√2" || respostas[1].sec === "1.414");
+        
+        const check60 = (respostas[2].sen === "√3/2" || respostas[2].sen === "0.866") && 
+                        (respostas[2].cos === "1/2" || respostas[2].cos === "0.5") && 
+                        (respostas[2].tg === "√3" || respostas[2].tg === "1.732") &&
+                        (respostas[2].sec === "2");
+        
+        let msg = "";
+        if(check30 && check45 && check60) msg = "✅ Perfeito! Você preencheu toda a tabela corretamente!";
+        else {
+            if(!check30) msg += "❌ 30°: sen=1/2, cos=√3/2, tg=√3/3, sec=2√3/3. ";
+            if(!check45) msg += "❌ 45°: sen=√2/2, cos=√2/2, tg=1, sec=√2. ";
+            if(!check60) msg += "❌ 60°: sen=√3/2, cos=1/2, tg=√3, sec=2. ";
+        }
+        document.getElementById('tabelaFeedback').innerHTML = msg;
+    });
+
+    // ========== 3 ATIVIDADES GUIADAS ==========
+    const activities = [
+        { title: "📐 Seno e Cosseno no Ciclo", icon: "fa-chart-line", question: "Determine sen(135°) e cos(135°) usando o ciclo.",
+          steps: [
+              { text: "Passo 1: 135° está em qual quadrante?", hint: "Segundo quadrante", expected: "segundo quadrante", check: a => a.toLowerCase().includes("segundo") },
+              { text: "Passo 2: Ângulo de referência de 135° é 45°. sen(45°) = √2/2. No Q2 seno é positivo, então sen(135°) = ?", hint: "√2/2", expected: "√2/2", check: a => a === "√2/2" || a === "0.707" },
+              { text: "Passo 3: cos(45°) = √2/2, no Q2 cosseno é negativo. cos(135°) = ?", hint: "-√2/2", expected: "-√2/2", check: a => a === "-√2/2" || a === "-0.707" }
+          ], finalMessage: "✅ sen135°=√2/2, cos135°=-√2/2" },
+        
+        { title: "🔢 Secante e Cossecante", icon: "fa-square-root-alt", question: "Sabendo senθ = 5/13 e cosθ = 12/13, calcule secθ, cscθ e cotgθ.",
+          steps: [
+              { text: "Passo 1: secθ = 1/cosθ = ?", hint: "13/12", expected: "13/12", check: a => a === "13/12" || a === "1.0833" },
+              { text: "Passo 2: cscθ = 1/senθ = ?", hint: "13/5", expected: "13/5", check: a => a === "13/5" || a === "2.6" },
+              { text: "Passo 3: cotgθ = cosθ/senθ = ?", hint: "12/5", expected: "12/5", check: a => a === "12/5" || a === "2.4" }
+          ], finalMessage: "🎉 sec=13/12, csc=13/5, cotg=12/5" },
+          
+        { title: "📉 Inequação com Tangente", icon: "fa-greater-than", question: "Resolva tg(x) ≥ √3 para x ∈ [0°, 360°].",
+          steps: [
+              { text: "Passo 1: tg(x)=√3 em quais ângulos notáveis? (graus)", hint: "60° e 240°", expected: "60° e 240°", check: a => a.includes("60") && a.includes("240") },
+              { text: "Passo 2: No 1º quadrante, tg ≥ √3 entre 60° e 90°. No 3º quadrante, entre 240° e 270°. Solução:", hint: "[60°,90°) ∪ [240°,270°)", expected: "[60°,90°) e [240°,270°)", check: a => a.includes("60") && a.includes("90") && a.includes("240") }
+          ], finalMessage: "🏆 Solução: [60°,90°) ∪ [240°,270°)" }
+    ];
+
+    let activityStepIndex = activities.map(() => 0);
+    let activityCompleted = activities.map(() => false);
+    let stepUserAnswers = activities.map(() => []);
+    for(let i=0;i<activities.length;i++) stepUserAnswers[i] = new Array(activities[i].steps.length).fill("");
+    let isUnlocked = false;
+
+    // 20 Exercícios
+    const freeProblems = [
+        { q: "sen(180°) = ?", ans: "0" }, { q: "cos(360°) = ?", ans: "1" }, { q: "tg(45°) = ?", ans: "1" },
+        { q: "sen(270°) = ?", ans: "-1" }, { q: "cos(120°) = ?", ans: "-1/2" }, { q: "sec(60°) = ?", ans: "2" },
+        { q: "csc(30°) = ?", ans: "2" }, { q: "cotg(45°) = ?", ans: "1" }, { q: "sen(150°) = ?", ans: "1/2" },
+        { q: "cos(210°) = ?", ans: "-√3/2" }, { q: "tg(135°) = ?", ans: "-1" }, { q: "cotg(120°) = ?", ans: "-√3/3" },
+        { q: "sec(180°) = ?", ans: "-1" }, { q: "csc(90°) = ?", ans: "1" }, { q: "Sinal da tg(200°)?", ans: "positivo" },
+        { q: "sen(π/2) - cos(π) = ?", ans: "2" }, { q: "cossec(π/6) = ?", ans: "2" }, { q: "sec(π/3) = ?", ans: "2" },
+        { q: "Qual quadrante tem seno negativo e cosseno positivo?", ans: "4º" }, { q: "cotg(π/4) = ?", ans: "1" }
+    ];
+    let freeFeedback = new Array(freeProblems.length).fill("");
+    let freeAnswers = new Array(freeProblems.length).fill("");
+
+    function renderActivities() {
+        const container = document.getElementById("activitiesContainer");
+        if (!container) return;
+        let html = "";
+        for (let i=0; i<activities.length; i++) {
+            const act = activities[i];
+            const currentStep = activityStepIndex[i];
+            const completed = activityCompleted[i];
+            html += `<div class="activity-card" style="padding: 0 0 16px 0;">`;
+            html += `<div style="display:flex; justify-content:space-between; align-items:center; padding:16px 20px; background:#fefefe; border-bottom:1px solid #eef2f8;"><div><i class="fas ${act.icon}" style="margin-right:10px;"></i><strong>${act.title}</strong></div>${completed ? '<span class="completed-badge"><i class="fas fa-check-circle"></i> Concluída</span>' : ''}</div>`;
+            html += `<div style="padding:12px 20px 4px 20px;"><i class="fas fa-question-circle"></i> ${act.question}</div>`;
+            html += `<div style="padding:12px 20px;">`;
+            for (let s=0; s<act.steps.length; s++) {
+                const step = act.steps[s];
+                const isActive = (s === currentStep && !completed);
+                html += `<div class="step-item" style="background:${isActive ? '#eef2ff' : '#f9fafb'}">`;
+                html += `<strong>${step.text}</strong> <span style="font-size:0.7rem; color:#475569;"><i class="fas fa-lightbulb"></i> ${step.hint}</span>`;
+                if (!completed) {
+                    if (isActive) {
+                        const saved = stepUserAnswers[i][s];
+                        html += `<div style="margin-top:12px;"><input type="text" id="act_${i}_step_${s}" class="answer-input" placeholder="Sua resposta" value="${escapeHtml(saved)}">
+                                <button class="step-btn" data-act="${i}" data-step="${s}" style="margin-left:10px;"><i class="fas fa-check"></i> Verificar</button></div>`;
+                        html += `<div class="feedback" id="fb_act_${i}_step_${s}"><i class="fas fa-info-circle"></i> Responda para avançar</div>`;
+                    } else if (s < currentStep) {
+                        html += `<div class="feedback"><i class="fas fa-check-circle" style="color:#22c55e;"></i> Passo ${s+1} completo</div>`;
+                    } else {
+                        html += `<div class="feedback"><i class="fas fa-lock"></i> Complete os passos anteriores</div>`;
+                    }
+                } else {
+                    html += `<div class="feedback"><i class="fas fa-check-double"></i> Passo ${s+1} validado</div>`;
+                }
+                html += `</div>`;
+            }
+            if (completed) html += `<div style="margin-top:12px; background:#e3f7e3; border-radius:16px; padding:12px;"><i class="fas fa-trophy"></i> ${act.finalMessage}</div>`;
+            html += `</div></div>`;
+        }
+        container.innerHTML = html;
+        
+        for (let i=0; i<activities.length; i++) {
+            if (activityCompleted[i]) continue;
+            const cur = activityStepIndex[i];
+            if (cur >= activities[i].steps.length) {
+                if(!activityCompleted[i]) { activityCompleted[i]=true; checkAllCompleted(); renderActivities(); }
+                continue;
+            }
+            const btn = document.querySelector(`.step-btn[data-act="${i}"][data-step="${cur}"]`);
+            if (btn) {
+                btn.addEventListener("click", (e) => {
+                    const actId = i;
+                    const stepId = cur;
+                    const input = document.getElementById(`act_${actId}_step_${stepId}`);
+                    const userVal = input.value.trim();
+                    stepUserAnswers[actId][stepId] = userVal;
+                    const stepData = activities[actId].steps[stepId];
+                    const correct = stepData.check(userVal);
+                    const fbDiv = document.getElementById(`fb_act_${actId}_step_${stepId}`);
+                    if (correct) {
+                        if (stepId + 1 < activities[actId].steps.length) {
+                            activityStepIndex[actId] = stepId + 1;
+                            if(fbDiv) fbDiv.innerHTML = `<i class="fas fa-check-circle" style="color:#22c55e;"></i> ✅ Correto! Próximo passo.`;
+                        } else {
+                            activityCompleted[actId] = true;
+                            if(fbDiv) fbDiv.innerHTML = `<i class="fas fa-crown"></i> Atividade finalizada!`;
+                        }
+                        renderActivities();
+                        checkAllCompleted();
+                    } else {
+                        if(fbDiv) fbDiv.innerHTML = `<i class="fas fa-times-circle" style="color:#ef4444;"></i> ❌ Incorreto. Dica: ${stepData.hint}`;
+                    }
+                });
+            }
+        }
+    }
+
+    function checkAllCompleted() {
+        const allDone = activityCompleted.every(v => v === true);
+        if (allDone && !isUnlocked) {
+            isUnlocked = true;
+            document.getElementById("lockText").innerHTML = "✅ Desafios liberados!";
+            document.getElementById("lockStatusBadge").innerHTML = `<i class="fas fa-unlock-alt"></i> <span>20 desafios LIBERADOS</span>`;
+            renderFreeExercises();
+        } else if (!allDone) renderFreeExercises();
+        else if (allDone && isUnlocked) renderFreeExercises();
+    }
+
+    function renderFreeExercises() {
+        const container = document.getElementById("freeExercisesContainer");
+        if (!container) return;
+        if (!isUnlocked) {
+            container.innerHTML = `<div class="unlock-message"><i class="fas fa-lock fa-2x"></i><h3>🔒 Área bloqueada</h3><p>Complete as 3 atividades guiadas ao lado para liberar os 20 exercícios e praticar tudo sobre seno, cosseno, tangente e suas inversas!</p><i class="fas fa-arrow-left"></i> Avance nos passos</div>`;
+            return;
+        }
+        let html = `<div class="challenge-list">`;
+        freeProblems.forEach((prob, idx) => {
+            html += `<div style="background:#fbfdff; border-radius:20px; padding:12px; margin-bottom:12px; border:1px solid #e9edf2;">
+                        <div><i class="fas fa-question"></i> ${prob.q}</div>
+                        <div style="display:flex; gap:10px; margin-top:8px;">
+                            <input type="text" id="free_inp_${idx}" class="answer-input" placeholder="Resposta" value="${escapeHtml(freeAnswers[idx])}">
+                            <button class="step-btn" data-free-idx="${idx}" style="background:#3b82f6;">Verificar</button>
+                        </div>
+                        <div style="font-size:0.75rem; margin-top:8px;" id="free_fb_${idx}">${freeFeedback[idx] ? (freeFeedback[idx].includes("✓") ? `✓ ${freeFeedback[idx]}` : `✗ ${freeFeedback[idx]}`) : `✏️ aguarda`}</div>
+                    </div>`;
+        });
+        html += `</div>`;
+        container.innerHTML = html;
+        document.querySelectorAll("[data-free-idx]").forEach(btn => {
+            btn.addEventListener("click", (e) => {
+                const idx = parseInt(btn.getAttribute("data-free-idx"));
+                const input = document.getElementById(`free_inp_${idx}`);
+                let userVal = input.value.trim().toLowerCase();
+                freeAnswers[idx] = userVal;
+                let expected = freeProblems[idx].ans.toLowerCase();
+                let correct = (userVal === expected) || (expected === "positivo" && userVal === "positivo") || (expected === "negativo" && userVal === "negativo") || (expected === "4º" && (userVal === "4º" || userVal === "4"));
+                if(!isNaN(parseFloat(userVal)) && parseFloat(userVal) === parseFloat(expected)) correct = true;
+                if(expected === "√3/2" && (userVal === "√3/2" || userVal === "0.866")) correct = true;
+                if(expected === "-√3/2" && (userVal === "-√3/2" || userVal === "-0.866")) correct = true;
+                if(expected === "-√3/3" && (userVal === "-√3/3" || userVal === "-0.577")) correct = true;
+                freeFeedback[idx] = correct ? "✓ Correto!" : `✗ Resposta: ${freeProblems[idx].ans}`;
+                renderFreeExercises();
+            });
+        });
+    }
+
+    function escapeHtml(str) { return str.replace(/[&<>]/g, function(m){if(m==='&') return '&amp;'; if(m==='<') return '&lt;'; if(m==='>') return '&gt;'; return m;}); }
+    renderActivities();
+    renderFreeExercises();
+</script>
+</body>
+</html>
